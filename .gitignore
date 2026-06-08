@@ -1,0 +1,29 @@
+# Credenciales y configuración sensible de clasp
+.clasprc.json
+.clasp.json
+
+# Dependencias de Node (si se usa clasp vía npm)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Sistemas operativos
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.sw?
+
+# Logs
+*.log

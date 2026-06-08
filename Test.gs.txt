@@ -1,0 +1,41 @@
+const BONO_ASISTENCIA_MAXIMO = 50000;
+
+function calcularBonoPorAsistencia(diasTrabajados, diasHabiles) {
+  if (!diasHabiles || diasHabiles <= 0) {
+    throw new Error("diasHabiles debe ser un número mayor a 0");
+  }
+  if (diasTrabajados < 0) {
+    throw new Error("diasTrabajados no puede ser negativo");
+  }
+
+  const porcentaje = diasTrabajados / diasHabiles;
+
+  if (porcentaje >= 1) {
+    return BONO_ASISTENCIA_MAXIMO;
+  }
+
+  return Math.max(0, BONO_ASISTENCIA_MAXIMO * porcentaje);
+}
+
+// Recibe un array de empleados y retorna el total de bonos a pagar por la empresa.
+// Cada empleado debe tener las propiedades: nombre, diasTrabajados y diasHabiles.
+function calcularBonoColectivo(empleados) {
+  if (!Array.isArray(empleados) || empleados.length === 0) {
+    throw new Error("Se debe proporcionar un array de empleados no vacío");
+  }
+
+  let totalBonos = 0;
+
+  for (const empleado of empleados) {
+    // Validar que cada empleado tenga los campos requeridos
+    if (empleado.diasTrabajados === undefined || empleado.diasHabiles === undefined) {
+      throw new Error(`El empleado "${empleado.nombre || "sin nombre"}" no tiene diasTrabajados o diasHabiles definidos`);
+    }
+
+    // Calcular el bono individual y acumularlo al total
+    const bonoIndividual = calcularBonoPorAsistencia(empleado.diasTrabajados, empleado.diasHabiles);
+    totalBonos += bonoIndividual;
+  }
+
+  return totalBonos;
+}
